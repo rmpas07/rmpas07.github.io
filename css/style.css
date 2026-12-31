@@ -1,0 +1,172 @@
+/* ===== Colours and fonts: change them here ===== */
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --ink: #15202e;
+  --muted: #51606f;
+  --line: #cfd7e1;
+  --accent: #1d5bbf;            /* the one accent colour */
+  --font-head: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f151d;
+    --surface: #17202b;
+    --ink: #e9eef5;
+    --muted: #a5b2c1;
+    --line: #2e3b4a;
+    --accent: #7fb2ff;
+  }
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.125rem/1.6 var(--font-body);
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; }
+h1 { font-weight: 800; font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 0.75rem; }
+h2 { font-weight: 800; font-size: 1.6rem; margin: 0 0 1.25rem; }
+p  { margin: 0 0 1rem; max-width: 68ch; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+/* Centres the page content with a side margin on small screens */
+.wrap { width: min(100% - 2.5rem, 62rem); margin-inline: auto; }
+
+.skip-link { position: absolute; left: -999rem; }
+.skip-link:focus { left: 1rem; top: 1rem; background: var(--surface); padding: 0.5rem 1rem; z-index: 10; }
+
+/* ===== Header: name top left, contact top right ===== */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.75rem;
+}
+.site-name {
+  font: 800 clamp(1.6rem, 5vw, 2.25rem)/1.1 var(--font-head);
+  color: var(--ink);
+  text-decoration: none;
+}
+.contact { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+.contact a { font-weight: 600; }
+
+/* ===== About me panel ===== */
+.about {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  margin-bottom: 4rem;
+}
+.about p:last-child { margin-bottom: 0; }
+.about-lead { font-size: 1.4rem; line-height: 1.45; }
+
+/* ===== Timeline ===== */
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+
+/* the vertical line */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0;
+  left: 7px;
+  width: 2px;
+  background: var(--line);
+}
+
+.entry { position: relative; padding: 0 0 3.5rem 2.25rem; }
+
+/* the dot for each project */
+.entry::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  background: var(--bg);
+}
+.entry:has(.card:hover, a:focus-visible)::before { background: var(--accent); }
+
+.entry-date { margin: 0 0 0.25rem; color: var(--muted); font-weight: 600; }
+
+/* ===== Project card: the whole card is clickable ===== */
+.card {
+  position: relative;          /* lets the title link stretch over the card */
+  display: grid;
+  gap: 1rem 1.75rem;
+  transform-origin: left center;
+  transition: transform 0.2s ease;
+}
+.card:hover, .card:focus-within { transform: scale(1.03); }
+
+.card-title { grid-column: 1 / -1; margin: 0; font-size: 1.4rem; }
+.card-title a { color: var(--ink); text-decoration: none; }
+.card-title a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 10px; }
+.card-title a:focus-visible { outline: none; }
+.card-title a:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 8px; }
+.card:hover .card-title a,
+.card:focus-within .card-title a { color: var(--accent); }
+
+.card-cover {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;           /* any photo shape is cropped to fit */
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.card:hover .card-cover, .card:focus-within .card-cover { border-color: var(--accent); }
+
+.card-body p { margin-bottom: 0.5rem; }
+.card-more { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Picture and description side by side */
+@media (min-width: 44rem) {
+  .card { grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); align-items: start; }
+}
+
+/* Date moves next to the line, level with the title */
+@media (min-width: 56rem) {
+  .entry {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: baseline;
+  }
+  .entry::before { top: 0.4rem; }
+  .entry-date { margin: 0; }
+}
+
+/* ===== Project pages ===== */
+.project { max-width: 48rem; }
+.back { display: inline-block; margin-bottom: 1.5rem; font-weight: 600; }
+.project-date { color: var(--muted); font-weight: 600; }
+.project-cover { width: 100%; border: 1px solid var(--line); border-radius: 10px; margin-block: 1.5rem 2.5rem; }
+.project section { border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 1.5rem; }
+.project h2 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+.todo { color: var(--muted); }
+
+.site-footer { color: var(--muted); font-size: 1rem; padding-block: 2rem; border-top: 1px solid var(--line); margin-top: 3rem; }
+
+/* No movement for people who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  .card:hover, .card:focus-within { transform: none; }
+}
