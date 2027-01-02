@@ -4,6 +4,9 @@ const track = document.querySelector('.htl');
 
 if (track) {
   window.addEventListener('wheel', (event) => {
+    // Don't scroll the timeline behind an enlarged picture
+    if (document.querySelector('.zoom[open]')) return;
+
     // Leave zooming (Ctrl + wheel) and sideways swipes to the browser
     if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
 
@@ -53,6 +56,8 @@ document.querySelectorAll('.slides').forEach((slot) => {
     current = Math.max(0, Math.min(index, pictures.length - 1));
     strip.style.transform = `translateX(-${current * 100}%)`;
     pictures.forEach((picture, i) => picture.setAttribute('aria-hidden', i !== current));
+    // Only the picture on screen can be reached with the Tab key
+    pictures.forEach((picture, i) => { picture.tabIndex = i === current ? 0 : -1; });
 
     // Each arrow only shows when there is a picture in that direction
     const hadFocus = document.activeElement;
@@ -72,5 +77,42 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     video.autoplay = false;
     video.pause();
     video.controls = true;
+  });
+}
+
+// Click a picture to enlarge it. Click the dark background (or press Esc) to close.
+const zoomable = document.querySelectorAll('.htl-step img:not([src$="placeholder.svg"]), .htl-step video');
+
+if (zoomable.length) {
+  const zoom = document.createElement('dialog');
+  zoom.className = 'zoom';
+  zoom.setAttribute('aria-label', 'Enlarged picture. Press Escape to close.');
+  document.body.append(zoom);
+
+  // A click on the picture itself does nothing; only the background closes it
+  zoom.addEventListener('click', (event) => {
+    if (event.target === zoom) zoom.close();
+  });
+  zoom.addEventListener('close', () => zoom.replaceChildren());
+
+  const enlarge = (item) => {
+    // Videos with play controls keep their normal click behaviour
+    if (item.controls) return;
+    const copy = item.cloneNode();
+    ['loading', 'tabindex', 'role', 'aria-hidden', 'width', 'height'].forEach((name) => copy.removeAttribute(name));
+    if (copy.tagName === 'VIDEO') copy.muted = true;
+    zoom.append(copy);
+    zoom.showModal();
+  };
+
+  zoomable.forEach((item) => {
+    if (!item.hasAttribute('tabindex')) item.tabIndex = 0;
+    item.setAttribute('role', 'button');
+    item.addEventListener('click', () => enlarge(item));
+    item.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      enlarge(item);
+    });
   });
 }

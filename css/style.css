@@ -247,6 +247,25 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .slide-next { right: 0.5rem; }
 @media (prefers-reduced-motion: reduce) { .slides-track { transition: none; } }
 
+/* Enlarged picture on a darkened background */
+.htl-step [role="button"] { cursor: zoom-in; }
+.htl-step [role="button"]:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.zoom {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1.5rem;
+  border: 0;
+  background: rgb(0 0 0 / 0.85);
+}
+.zoom[open] { display: flex; align-items: center; justify-content: center; }
+.zoom::backdrop { background: transparent; }
+/* As large as fits, keeping its shape, so the space around it stays clickable */
+.zoom img, .zoom video { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+body:has(.zoom[open]) { overflow: hidden; }
+
 .todo { color: var(--muted); }
 
 /* No movement for people who turn animations off */
