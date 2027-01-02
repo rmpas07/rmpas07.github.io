@@ -24,3 +24,44 @@ if (track) {
     event.preventDefault();
   }, { passive: false });
 }
+
+// Bundled pictures: turns each <div class="slides"> into a slot with arrows
+document.querySelectorAll('.slides').forEach((slot) => {
+  const pictures = [...slot.querySelectorAll('img')];
+  const strip = document.createElement('div');
+  strip.className = 'slides-track';
+  strip.append(...pictures);
+  slot.append(strip);
+  slot.classList.add('is-ready');
+
+  let current = 0;
+  const makeButton = (name, symbol, label, step) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'slide-btn ' + name;
+    button.textContent = symbol;
+    button.setAttribute('aria-label', label);
+    button.addEventListener('click', () => show(current + step));
+    slot.append(button);
+    return button;
+  };
+
+  const previous = makeButton('slide-prev', '\u2039', 'Previous picture', -1);
+  const next = makeButton('slide-next', '\u203a', 'Next picture', 1);
+
+  function show(index) {
+    current = Math.max(0, Math.min(index, pictures.length - 1));
+    strip.style.transform = `translateX(-${current * 100}%)`;
+    pictures.forEach((picture, i) => picture.setAttribute('aria-hidden', i !== current));
+
+    // Each arrow only shows when there is a picture in that direction
+    const hadFocus = document.activeElement;
+    previous.hidden = current === 0;
+    next.hidden = current === pictures.length - 1;
+    // Keep keyboard users on an arrow when the one they pressed disappears
+    if (hadFocus === next && next.hidden) previous.focus({ preventScroll: true });
+    if (hadFocus === previous && previous.hidden) next.focus({ preventScroll: true });
+  }
+
+  show(0);
+});
