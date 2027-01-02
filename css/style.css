@@ -160,6 +160,11 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 }
 
 /* ===== Project pages: sideways timeline ===== */
+/* Fill the window so the sideways scroll bar sits at the very bottom */
+.timeline-page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.timeline-page main { flex: 1; display: flex; flex-direction: column; }
+.timeline-page .htl { flex: 1; }
+
 .back { display: inline-block; margin-bottom: 1rem; font-weight: 600; }
 
 /* The strip that scrolls sideways (full window width) */
@@ -212,8 +217,6 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
   margin-bottom: 1rem;
 }
 .todo { color: var(--muted); }
-
-.site-footer { color: var(--muted); font-size: 1rem; padding-block: 2rem; border-top: 1px solid var(--line); margin-top: 3rem; }
 
 /* No movement for people who turn animations off */
 @media (prefers-reduced-motion: reduce) {
