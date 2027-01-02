@@ -159,13 +159,58 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
   .entry-date { margin: 0; }
 }
 
-/* ===== Project pages ===== */
-.project { max-width: 48rem; }
-.back { display: inline-block; margin-bottom: 1.5rem; font-weight: 600; }
-.project-date { color: var(--muted); font-weight: 600; }
-.project-cover { width: 100%; border: 1px solid var(--line); border-radius: 10px; margin-block: 1.5rem 2.5rem; }
-.project section { border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 1.5rem; }
-.project h2 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+/* ===== Project pages: sideways timeline ===== */
+.back { display: inline-block; margin-bottom: 1rem; font-weight: 600; }
+
+/* The strip that scrolls sideways (full window width) */
+.htl { overflow-x: auto; padding-block: 1.5rem; }
+.htl:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+.htl-list {
+  display: flex;
+  align-items: flex-start;
+  gap: 3rem;                   /* space between steps */
+  width: max-content;
+  list-style: none;
+  margin: 0;
+  /* the first step lines up with the heading above it */
+  padding: 0 max(1.25rem, (100vw - 62rem) / 2);
+}
+
+.htl-step { position: relative; width: min(24rem, 78vw); padding-top: 2.5rem; }
+
+/* the dot for each step */
+.htl-step::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  background: var(--bg);
+}
+
+/* the horizontal line, drawn from one dot to the next */
+.htl-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 16px;
+  width: calc(100% - 16px + 3rem);
+  height: 2px;
+  background: var(--line);
+}
+
+.htl-step img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;           /* use "contain" to show whole pictures without cropping */
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
 .todo { color: var(--muted); }
 
 .site-footer { color: var(--muted); font-size: 1rem; padding-block: 2rem; border-top: 1px solid var(--line); margin-top: 3rem; }
