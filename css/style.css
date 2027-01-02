@@ -208,7 +208,9 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
   background: var(--line);
 }
 
-.htl-step img {
+.htl-step img, .htl-step video {
+  display: block;
+  height: auto;
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;           /* use "contain" to show whole pictures without cropping */
@@ -216,6 +218,9 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
   border-radius: 10px;
   margin-bottom: 1rem;
 }
+/* Show whole pictures and videos without cropping (for tall ones) */
+.htl-whole img, .htl-whole video { object-fit: contain; }
+
 /* Bundled pictures: arrows slide between them inside one slot */
 .slides { margin-bottom: 1rem; }
 .slides img { margin: 0; }

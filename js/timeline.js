@@ -65,3 +65,12 @@ document.querySelectorAll('.slides').forEach((slot) => {
 
   show(0);
 });
+
+// People who turn animations off get a paused video with play controls
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.htl video').forEach((video) => {
+    video.autoplay = false;
+    video.pause();
+    video.controls = true;
+  });
+}
